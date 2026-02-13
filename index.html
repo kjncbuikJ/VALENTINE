@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATTT BABYYY 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+    overflow: hidden;
+    padding-top: 80px;
+}
+h1 {
+    font-size: 3rem;
+    color: #ff4d6d;
+}
+button {
+    font-size: 1.5rem;
+    padding: 12px 25px;
+    margin: 15px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+#yes:hover {
+    transform: scale(1.1);
+}
+#no {
+    background: #aaa;
+    color: white;
+    position: absolute;
+}
+img {
+    width: 200px;
+    margin-top: 30px;
+}
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); }
+}
+</style>
+</head>
+<body>
+
+<h1 id="text">KATTT BABYYY 💖 will you be my Valentine?</h1>
+
+<img src="https://media.tenor.com/7b7j6p6rK1gAAAAi/chiikawa-usagi.gif" id="usagi">
+
+<br>
+
+<button id="yes" onclick="yes()">Yes 💕</button>
+<button id="no" onmouseover="run()">No 😭</button>
+
+<script>
+let count = 0;
+
+// YES button click
+function yes() {
+    document.body.innerHTML = `
+        <h1 style="margin-top:100px; color:#ff4d6d;">YAYYYY 💖🥺</h1>
+        <p style="font-size:22px;">You made me the happiest person 😭❤️</p>
+        <img src="https://media.tenor.com/yK6dQKcJ1C0AAAAi/usagi-chiikawa-love.gif" width="250">
+    `;
+    confetti();
+}
+
+// NO button running away
+function run() {
+    count++;
+    let no = document.getElementById("no");
+    let yes = document.getElementById("yes");
+    let text = document.getElementById("text");
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    let messages = ["You sure? 🥺","Really?? 😭","Don't 😢","Please 💖"];
+    if (count < messages.length) text.innerText = messages[count];
+
+    // Grow YES button
+    let size = window.getComputedStyle(yes).fontSize;
+    yes.style.fontSize = (parseFloat(size) * 1.2) + "px";
+}
+
+// Confetti effect
+function confetti() {
+    for (let i = 0; i < 80; i++) {
+        let div = document.createElement("div");
+        div.style.position = "fixed";
+        div.style.width = "8px";
+        div.style.height = "8px";
+        div.style.background = ["#ff4d6d","#ffb6c1","#ffc0cb","#ff69b4"][Math.floor(Math.random()*4)];
+        div.style.left = Math.random() * window.innerWidth + "px";
+        div.style.top = "-10px";
+        document.body.appendChild(div);
+
+        let fall = setInterval(() => {
+            div.style.top = (parseFloat(div.style.top) + 5) + "px";
+            if (parseFloat(div.style.top) > window.innerHeight) {
+                clearInterval(fall);
+                div.remove();
+            }
+        }, 20);
+    }
+}
+
+// Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
